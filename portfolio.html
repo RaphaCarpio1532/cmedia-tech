@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — CMedia&Tech</title>
+<meta name="description" content="CMedia&Tech portfolio: YouTube management, branding, presentations, and content design for clients worldwide.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .portfolio-filters {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 8px 20px;
+    border-radius: 100px;
+    border: 1px solid var(--surface-dark);
+    background: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-muted);
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+  .filter-btn.active {
+    background: var(--accent);
+    color: var(--primary);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .portfolio-item {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--surface-dark);
+    background: var(--white);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .portfolio-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(10,22,40,0.12);
+    border-color: var(--accent);
+  }
+  .portfolio-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .portfolio-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+  .portfolio-item:hover .portfolio-thumb img {
+    transform: scale(1.05);
+  }
+  .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10,22,40,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-overlay span {
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 24px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: var(--radius-sm);
+  }
+  .portfolio-info {
+    padding: 20px;
+  }
+  .portfolio-info h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .portfolio-info p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .portfolio-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .portfolio-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+  .tag-youtube { background: rgba(255,0,0,0.08); color: #CC0000; }
+  .tag-branding { background: var(--accent-glow); color: var(--accent-dark); }
+  .tag-strategy { background: rgba(30,58,95,0.08); color: var(--secondary); }
+  .tag-content { background: rgba(249,115,22,0.08); color: var(--warm); }
+  .tag-presentation { background: rgba(99,102,241,0.08); color: #6366F1; }
+
+  /* Project Detail Modal */
+  .project-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,22,40,0.95);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.2s ease-out;
+  }
+  .project-modal.open { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    z-index: 2001;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s;
+  }
+  .modal-close:hover { opacity: 0.7; }
+
+  .modal-content {
+    background: var(--primary);
+    border-radius: 12px;
+    max-width: 900px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-height: 85vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .modal-image {
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .modal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .modal-info {
+    background: var(--primary);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+
+  .modal-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 16px;
+  }
+
+  .modal-description {
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .modal-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .modal-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 24px;
+  }
+
+  .slide-badge {
+    background: rgba(255,255,255,0.1);
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  .modal-actions {
+    margin-top: auto;
+  }
+
+  .btn-view-presentation {
+    display: block;
+    width: 100%;
+    padding: 12px 24px;
+    background: var(--accent);
+    color: var(--primary);
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-view-presentation:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+
+    .modal-content {
+      grid-template-columns: 1fr;
+      max-height: 90vh;
+    }
+
+    .modal-image {
+      min-height: 300px;
+    }
+
+    .modal-info {
+      padding: 24px;
+    }
+
+    .modal-header h2 {
+      font-size: 20px;
+    }
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="c">C</span>Media<span class="amp">&</span>Tech</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="nav-lang"><button class="lang-btn" onclick="toggleLang()"><span id="langFlag">🇬🇧</span> <span id="langLabel">EN</span></button></li>
+      <li><a href="https://calendly.com/rapha-carpiojob/new-meeting" target="_blank" class="nav-cta" data-en="Book a Call" data-it="Prenota">Book a Call</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1 data-en="Our Work" data-it="I Nostri Lavori">Our Work</h1>
+  <p data-en="A selection of projects across YouTube management, branding, strategy, and content design." data-it="Una selezione di progetti: gestione YouTube, branding, strategia e design contenuti.">A selection of projects across YouTube management, branding, strategy, and content design.</p>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="portfolio-filters">
+      <button class="filter-btn active" onclick="filterPortfolio('all', this)" data-en="All" data-it="Tutti">All</button>
+      <button class="filter-btn" onclick="filterPortfolio('youtube', this)">YouTube</button>
+      <button class="filter-btn" onclick="filterPortfolio('branding', this)">Branding</button>
+      <button class="filter-btn" onclick="filterPortfolio('strategy', this)" data-en="Strategy" data-it="Strategia">Strategy</button>
+      <button class="filter-btn" onclick="filterPortfolio('content', this)" data-en="Content Design" data-it="Design Contenuti">Content Design</button>
+    </div>
+
+    <div class="portfolio-grid" id="portfolioGrid">
+
+      <!-- YOUTUBE PROJECTS -->
+      <div class="portfolio-item" data-cat="youtube" data-view-url="https://www.canva.com/d/Q--Zt0QZmTEa6eP" data-pages="22" onclick="openProjectModal(this)">
+        <div class="portfolio-thumb">
+          <img src="https://design.canva.ai/I6SXDzDx9moBPbD" alt="GMONEYNFT YouTube Channel" loading="lazy">
+          <div class="portfolio-overlay"><span data-en="View Project · 22 slides" data-it="Vedi Progetto · 22 slide">View Project · 22 slides</span></div>
+        </div>
+        <div class="portfolio-info">
+          <h3>GMONEYNFT YouTube Channel</h3>
+          <p data-en="Complete YouTube channel management: branding, thumbnails, content strategy, and channel optimization for a crypto/NFT content creator." data-it="Gestione completa canale YouTube: branding, thumbnails, strategia contenuti e ottimizzazione per un creator crypto/NFT.">Complete YouTube channel management: branding, thumbnails, content strategy, and channel optimization for a crypto/NFT content creator.</p>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag tag-youtube">YouTube</span>
+            <span class="portfolio-tag tag-branding">Branding</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-cat="youtube" data-view-url="https://www.canva.com/d/_Gdvwa7WVWWHhi-" data-pages="5" onclick="openProjectModal(this)">
+        <div class="portfolio-thumb">
+          <img src="https://design.canva.ai/jUB-E2J-EBp-Evw" alt="Jazz Rose YouTube Channel" loading="lazy">
+          <div class="portfolio-overlay"><span data-en="View Project · 5 slides" data-it="Vedi Progetto · 5 slide">View Project · 5 slides</span></div>
+        </div>
+        <div class="portfolio-info">
+          <h3>Jazz Rose YouTube Channel</h3>
+          <p data-en="YouTube channel setup and visual identity for Jazz Rose — thumbnails, banner, and brand-aligned content design." data-it="Setup canale YouTube e identit&agrave; visiva per Jazz Rose — thumbnails, banner e design contenuti allineati al brand.">YouTube channel setup and visual identity for Jazz Rose — thumbnails, banner, and brand-aligned content design.</p>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag tag-youtube">YouTube</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-cat="youtube" data-view-url="https://www.canva.com/d/QlGNgFazegSJEWI" data-pages="23" onclick="openProjectModal(this)">
+        <div class="portfolio-thumb">
+          <img src="https://design.canva.ai/rJpO4USU35ftpcJ" alt="Rachel Pedersen" loading="lazy">
+          <div class="portfolio-overlay"><span data-en="View Project · 23 slides" data-it="Vedi Progetto · 23 slide">View Project · 23 slides</span></div>
+        </div>
+        <div class="portfolio-info">
+          <h3>Rachel Pedersen</h3>
+          <p data-en="Social media and YouTube content management for Rachel Pedersen — video editing, thumbnails, and channel growth strategy." data-it="Gestione contenuti social e YouTube per Rachel Pedersen — editing video, thumbnails e strategia di crescita canale.">Social media and YouTube content management for Rachel Pedersen — video editing, thumbnails, and channel growth strategy.</p>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag tag-youtube">YouTube</span>
+            <span class="portfolio-tag tag-strategy">Strategy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRANDING PROJECTS -->
+      <div class="portfolio-item" data-cat="branding" data-view-url="https://www.canva.com/d/9rRCXjXSGSsuhqr" data-pages="10" onclick="openProjectModal(this)">
+        <div class="portfolio-thumb">
+          <img src="https://design.canva.ai/N9omYlOOFYSS5aO" alt="Edwin Corales Branding" loading="lazy">
+          <div class="portfolio-overlay"><span data-en="View Project · 10 slides" data-it="Vedi Progetto · 10 slide">View Project · 10 slides</span></div>
+        </div>
+        <div class="portfolio-info">
+          <h3>Edwin Corales — Branding</h3>
+          <p data-en="Complete brand identity presentation including logo system, color palette, typography, and brand guidelines." data-it="Presentazione identit&agrave; brand completa: logo, palette colori, tipografia e linee guida del brand.">Complete brand identity presentation including logo system, color palette, typography, and brand guidelines.</p>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag tag-branding">Branding</span>
+            <span class="portfolio-tag tag-presentation">Presentation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-cat="branding" data-view-url="https://www.canva.com/d/uhWhnr1iq8HJBgt" data-pages="35" onclick="openProjectModal(this)">
+        <div class="portfolio-thumb">
+          <img src="https://design.canva.ai/1ZEBP5bzt6PQ9SQ" alt="Federica Mutti" loading="lazy">
+          <div class="portfolio-overlay"><span data-en="View Project · 35 slides" data-it="Vedi Progetto · 35 slide">View Project · 35 slides</span></div>
+        </div>
+        <div class="portfolio-info">
+          <h3>Federica Mutti</h3>
+          <p data-en="Brand identity and visual content system for Federica Mutti — comprehensive design across digital channels." data-it="Identit&agrave; di brand e sistema di contenuti visivi per Federica Mutti — design completo su tutti i canali digitali.">Brand identity and visual content system for Federica Mutti — comprehensive design across digital channels.</p>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag tag-branding">Branding</span>
+            <span class="portfolio-tag tag-content">Content</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STRATEGY -->
+      <div class="portfolio-item" data-cat="strategy" data-view-url="https://www.canva.com/d/0-O_Wz-vfk0wXJ-" data-pages="9" onclick="openProjectModal(this)">
+        <div class="portfolio-thumb">
+          <img src="https://design.canva.ai/9pOhrTMzOT5tP4H" alt="Engagement Strategy" loading="lazy">
+          <div class="portfolio-overlay"><span data-en="View Project · 9 slides" data-it="Vedi Progetto · 9 slide">View Project · 9 slides</span></div>
+        </div>
+        <div class="portfolio-info">
+          <h3 data-en="Engagement Strategy" data-it="Strategia di Engagement">Engagement Strategy</h3>
+          <p data-en="Social media engagement strategy presentation — audience analysis, content pillars, and growth tactics." data-it="Presentazione strategia di engagement social — analisi pubblico, pilastri contenuti e tattiche di crescita.">Social media engagement strategy presentation — audience analysis, content pillars, and growth tactics.</p>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag tag-strategy">Strategy</span>
+            <span class="portfolio-tag tag-presentation">Presentation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-cat="strategy" data-view-url="https://www.canva.com/d/Xbl6IbGwxMTMicj" data-pages="35" onclick="openProjectModal(this)">
+        <div class="portfolio-thumb">
+          <img src="https://design.canva.ai/-Rx12rnPjMFOHwy" alt="Cybersecurity Presentation" loading="lazy">
+          <div class="portfolio-overlay"><span data-en="View Project · 35 slides" data-it="Vedi Progetto · 35 slide">View Project · 35 slides</span></div>
+        </div>
+        <div class="portfolio-info">
+          <h3 data-en="Cybersecurity Presentation" data-it="Presentazione Cybersicurezza">Cybersecurity Presentation</h3>
+          <p data-en="35-slide professional presentation on cybersecurity — clean design, data visualization, and clear messaging." data-it="Presentazione professionale da 35 slide sulla cybersicurezza — design pulito, visualizzazione dati e messaggi chiari.">35-slide professional presentation on cybersecurity — clean design, data visualization, and clear messaging.</p>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag tag-presentation">Presentation</span>
+            <span class="portfolio-tag tag-content">Content</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT DESIGN -->
+      <div class="portfolio-item" data-cat="content" data-view-url="https://www.canva.com/d/movactU6a68btkH" data-pages="11" onclick="openProjectModal(this)">
+        <div class="portfolio-thumb">
+          <img src="https://design.canva.ai/SFQA23I6ESNTKVN" alt="The Payment Stack" loading="lazy">
+          <div class="portfolio-overlay"><span data-en="View Project · 11 slides" data-it="Vedi Progetto · 11 slide">View Project · 11 slides</span></div>
+        </div>
+        <div class="portfolio-info">
+          <h3>The Payment Stack</h3>
+          <p data-en="Educational content design — fintech explainer with clear infographics and professional layout." data-it="Design contenuti educativi — spiegazione fintech con infografiche chiare e layout professionale.">Educational content design — fintech explainer with clear infographics and professional layout.</p>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag tag-content">Content</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-cat="content" data-view-url="https://www.canva.com/d/KK7OiytDxrXjYoc" data-pages="15" onclick="openProjectModal(this)">
+        <div class="portfolio-thumb">
+          <img src="https://design.canva.ai/PTV9U_9c-SLDraS" alt="Castel del Giudice" loading="lazy">
+          <div class="portfolio-overlay"><span data-en="View Project · 15 slides" data-it="Vedi Progetto · 15 slide">View Project · 15 slides</span></div>
+        </div>
+        <div class="portfolio-info">
+          <h3>Castel del Giudice 1812</h3>
+          <p data-en="Historical content design project — storytelling through visual design and editorial layout." data-it="Progetto di design contenuti storici — storytelling attraverso design visivo e layout editoriale.">Historical content design project — storytelling through visual design and editorial layout.</p>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag tag-content">Content</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container">
+    <h2 data-en="Like what you see?" data-it="Ti piace quello che vedi?">Like what you see?</h2>
+    <p data-en="Let's create something great for your brand. Book a free strategy call today." data-it="Creiamo qualcosa di grande per il tuo brand. Prenota una consulenza gratuita oggi.">Let's create something great for your brand. Book a free strategy call today.</p>
+    <div class="cta-actions">
+      <a href="https://calendly.com/rapha-carpiojob/new-meeting" target="_blank" class="btn btn-primary btn-lg" data-en="Book a Free Call" data-it="Prenota una Consulenza">Book a Free Call</a>
+      <a href="https://wa.me/393440114712" class="btn btn-whatsapp btn-lg" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="c">C</span>Media<span class="amp">&</span>Tech</div>
+        <p data-en="Digital communication that works." data-it="Comunicazione digitale che funziona.">Digital communication that works.</p>
+      </div>
+      <div class="footer-col"><h4 data-en="Services" data-it="Servizi">Services</h4><a href="services.html">Web Development</a><a href="services.html">Social Media</a><a href="services.html">Video & YouTube</a></div>
+      <div class="footer-col"><h4 data-en="Company" data-it="Azienda">Company</h4><a href="about.html" data-en="About Us" data-it="Chi Siamo">About Us</a><a href="portfolio.html">Portfolio</a><a href="contact.html" data-en="Contact" data-it="Contatti">Contact</a></div>
+      <div class="footer-col"><h4 data-en="Connect" data-it="Connettiti">Connect</h4><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 CMedia&Tech. All rights reserved.</p><p style="margin-top:8px;"><a href="privacy.html" style="color:rgba(255,255,255,0.5);font-size:12px;text-decoration:none;" data-en="Privacy Policy" data-it="Privacy Policy">Privacy Policy</a> <span style="color:rgba(255,255,255,0.3);margin:0 8px;">|</span> <a href="#" onclick="openCookiePreferences();return false;" style="color:rgba(255,255,255,0.5);font-size:12px;text-decoration:none;" data-en="Cookie Preferences" data-it="Preferenze Cookie">Cookie Preferences</a></p></div>
+  </div>
+</footer>
+
+<!-- PROJECT DETAIL MODAL -->
+<div class="project-modal" id="projectModal">
+  <button class="modal-close" onclick="closeProjectModal()">&times;</button>
+  <div class="modal-content">
+    <div class="modal-image">
+      <img id="modalImage" src="" alt="">
+    </div>
+    <div class="modal-info">
+      <div>
+        <div class="modal-header">
+          <h2 id="modalTitle"></h2>
+        </div>
+        <p class="modal-description" id="modalDescription"></p>
+        <div class="modal-tags" id="modalTags"></div>
+        <div class="modal-meta">
+          <span class="slide-badge"><span id="modalSlideCount"></span></span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a class="btn-view-presentation" id="modalViewBtn" href="" target="_blank" data-en="View Full Presentation" data-it="Vedi Presentazione Completa">View Full Presentation</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<div class="chatbot-toggle" id="chatToggle" title="Chat with us"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+<div class="chatbot" id="chatbot">
+  <div class="chat-header"><div class="chat-header-info"><div class="chat-avatar">C</div><div><div class="chat-name">CMT Assistant</div><div class="chat-status">Online</div></div></div><button class="chat-close" id="chatClose">&times;</button></div>
+  <div class="chat-messages" id="chatMessages"><div class="chat-msg bot"><div class="chat-bubble" data-en="Like our work? I can help you learn more or book a call!" data-it="Ti piacciono i nostri lavori? Posso aiutarti a saperne di pi&ugrave; o prenotare una chiamata!">Like our work? I can help you learn more or book a call!</div></div></div>
+  <div class="chat-quick" id="chatQuick">
+    <button class="quick-btn" data-en="What services do you offer?" data-it="Che servizi offrite?" onclick="sendQuick(this)">What services do you offer?</button>
+    <button class="quick-btn" data-en="Book a call" data-it="Prenota una chiamata" onclick="sendQuick(this)">Book a call</button>
+  </div>
+  <div class="chat-input-area"><input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." data-en-ph="Type a message..." data-it-ph="Scrivi un messaggio..."><button class="chat-send" id="chatSend"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button></div>
+</div>
+
+<script src="chatbot.js"></script>
+<script src="main.js"></script>
+<script src="cookie-consent.js"></script>
+<script>
+function filterPortfolio(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.portfolio-item').forEach(item => {
+    if (cat === 'all' || item.dataset.cat === cat) {
+      item.style.display = '';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+function openProjectModal(item) {
+  // Get data from the portfolio item
+  const thumbImg = item.querySelector('.portfolio-thumb img');
+  const title = item.querySelector('.portfolio-info h3').textContent;
+  const description = item.querySelector('.portfolio-info p').textContent;
+  const tags = item.querySelectorAll('.portfolio-tag');
+  const viewUrl = item.dataset.viewUrl;
+  const pages = item.dataset.pages;
+
+  // Populate modal
+  document.getElementById('modalImage').src = thumbImg.src;
+  document.getElementById('modalImage').alt = title;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalDescription').textContent = description;
+  document.getElementById('modalSlideCount').textContent = pages + ' ' + (window.currentLang === 'it' ? 'slide' : 'slides');
+  document.getElementById('modalViewBtn').href = viewUrl;
+
+  // Populate tags
+  const tagContainer = document.getElementById('modalTags');
+  tagContainer.innerHTML = '';
+  tags.forEach(tag => {
+    const tagClone = tag.cloneNode(true);
+    tagContainer.appendChild(tagClone);
+  });
+
+  // Show modal
+  document.getElementById('projectModal').classList.add('open');
+}
+
+function closeProjectModal() {
+  document.getElementById('projectModal').classList.remove('open');
+}
+
+// Close modal when clicking outside the content
+document.getElementById('projectModal').addEventListener('click', function(e) {
+  if (e.target === this) closeProjectModal();
+});
+
+// Close modal with ESC key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeProjectModal();
+});
+</script>
+</body>
+</html>

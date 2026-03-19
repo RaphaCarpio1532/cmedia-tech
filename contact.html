@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — CMedia&Tech</title>
+<meta name="description" content="Get in touch with CMedia&Tech. Book a free strategy call, send us a message, or chat on WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="c">C</span>Media<span class="amp">&</span>Tech</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li class="nav-lang"><button class="lang-btn" onclick="toggleLang()"><span id="langFlag">🇬🇧</span> <span id="langLabel">EN</span></button></li>
+      <li><a href="contact.html" class="nav-cta" data-en="Book a Call" data-it="Prenota">Book a Call</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1 data-en="Let's Talk" data-it="Parliamone">Let's Talk</h1>
+  <p data-en="Book a free strategy call or send us a message. We respond within 24 hours." data-it="Prenota una consulenza gratuita o inviaci un messaggio. Rispondiamo entro 24 ore.">Book a free strategy call or send us a message. We respond within 24 hours.</p>
+</div>
+
+<div class="container">
+  <div class="contact-grid">
+    <!-- FORM -->
+    <div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;margin-bottom:24px;" data-en="Send us a message" data-it="Inviaci un messaggio">Send us a message</h2>
+      <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact">
+        <p style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
+        <div class="form-group">
+          <label data-en="Full Name *" data-it="Nome Completo *">Full Name *</label>
+          <input type="text" name="name" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" name="email" required placeholder="john@company.com">
+        </div>
+        <div class="form-group">
+          <label data-en="Company / Website" data-it="Azienda / Sito Web">Company / Website</label>
+          <input type="text" name="company" placeholder="Your company or website URL">
+        </div>
+        <div class="form-group">
+          <label data-en="What are you interested in? *" data-it="A cosa sei interessato? *">What are you interested in? *</label>
+          <select name="service" required>
+            <option value="" data-en="Select a service..." data-it="Seleziona un servizio...">Select a service...</option>
+            <option value="youtube" data-en="Video & YouTube Management" data-it="Video & Gestione YouTube">Video & YouTube Management</option>
+            <option value="social" data-en="Social Media Management" data-it="Gestione Social Media">Social Media Management</option>
+            <option value="web" data-en="Web Development" data-it="Sviluppo Web">Web Development</option>
+            <option value="branding" data-en="Branding & Design" data-it="Branding & Design">Branding & Design</option>
+            <option value="ads" data-en="Ads & Email Marketing" data-it="Ads & Email Marketing">Ads & Email Marketing</option>
+            <option value="ai" data-en="AI Solutions / Chatbot" data-it="Soluzioni AI / Chatbot">AI Solutions / Chatbot</option>
+            <option value="other" data-en="Other / Multiple Services" data-it="Altro / Pi&ugrave; Servizi">Other / Multiple Services</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-en="Tell us about your project *" data-it="Raccontaci del tuo progetto *">Tell us about your project *</label>
+          <textarea name="message" required placeholder="What are your goals? What challenges are you facing?" data-en-ph="What are your goals? What challenges are you facing?" data-it-ph="Quali sono i tuoi obiettivi? Quali sfide stai affrontando?"></textarea>
+        </div>
+        <div class="form-group">
+          <label data-en="Preferred language" data-it="Lingua preferita">Preferred language</label>
+          <select name="language">
+            <option value="en">English</option>
+            <option value="it">Italiano</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" data-en="Send Message" data-it="Invia Messaggio">Send Message</button>
+      </form>
+    </div>
+
+    <!-- INFO SIDE -->
+    <div class="contact-info-side">
+      <div class="contact-info-card" style="background:var(--primary);color:var(--white);">
+        <h3 style="color:var(--accent);" data-en="📅 Book a Free Call" data-it="📅 Prenota una Consulenza">📅 Book a Free Call</h3>
+        <p style="color:rgba(255,255,255,0.7);margin-bottom:16px;" data-en="30-minute strategy session. No commitment, no pressure. We'll discuss your goals and recommend the best approach." data-it="Sessione strategica di 30 minuti. Nessun impegno, nessuna pressione. Discuteremo i tuoi obiettivi e consiglieremo l'approccio migliore.">30-minute strategy session. No commitment, no pressure. We'll discuss your goals and recommend the best approach.</p>
+        <a href="https://calendly.com/rapha-carpiojob/new-meeting" target="_blank" class="btn btn-primary" style="width:100%;justify-content:center;" data-en="Schedule on Calendly" data-it="Prenota su Calendly">Schedule on Calendly</a>
+      </div>
+
+      <div class="contact-info-card">
+        <h3 data-en="💬 WhatsApp" data-it="💬 WhatsApp">💬 WhatsApp</h3>
+        <p data-en="Prefer chatting? Reach us instantly on WhatsApp. We typically respond within 1-2 hours." data-it="Preferisci chattare? Contattaci su WhatsApp. Rispondiamo normalmente entro 1-2 ore.">Prefer chatting? Reach us instantly on WhatsApp. We typically respond within 1-2 hours.</p>
+        <a href="https://wa.me/393440114712" target="_blank" class="btn btn-whatsapp" style="width:100%;justify-content:center;margin-top:12px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+
+      <div class="contact-info-card">
+        <h3 data-en="📧 Email" data-it="📧 Email">📧 Email</h3>
+        <p data-en="For proposals, partnerships, or detailed inquiries." data-it="Per proposte, partnership o richieste dettagliate.">For proposals, partnerships, or detailed inquiries.</p>
+        <a href="mailto:contact@cmediatech.com" style="color:var(--accent-dark);font-weight:600;text-decoration:none;">contact@cmediatech.com</a>
+      </div>
+
+      <div class="contact-info-card">
+        <h3 data-en="🌍 We Work With" data-it="🌍 Lavoriamo Con">🌍 We Work With</h3>
+        <p data-en="Businesses in Italy and internationally. All meetings are virtual — we're flexible with time zones." data-it="Aziende in Italia e a livello internazionale. Tutti gli incontri sono virtuali — siamo flessibili con i fusi orari.">Businesses in Italy and internationally. All meetings are virtual — we're flexible with time zones.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer" style="margin-top:60px;">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="c">C</span>Media<span class="amp">&</span>Tech</div>
+        <p data-en="Digital communication that works." data-it="Comunicazione digitale che funziona.">Digital communication that works.</p>
+      </div>
+      <div class="footer-col"><h4 data-en="Services" data-it="Servizi">Services</h4><a href="services.html">Web Development</a><a href="services.html">Social Media</a><a href="services.html">Video & YouTube</a></div>
+      <div class="footer-col"><h4 data-en="Company" data-it="Azienda">Company</h4><a href="about.html" data-en="About Us" data-it="Chi Siamo">About Us</a><a href="contact.html" data-en="Contact" data-it="Contatti">Contact</a></div>
+      <div class="footer-col"><h4 data-en="Connect" data-it="Connettiti">Connect</h4><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 CMedia&Tech. All rights reserved.</p><p style="margin-top:8px;"><a href="privacy.html" style="color:rgba(255,255,255,0.5);font-size:12px;text-decoration:none;" data-en="Privacy Policy" data-it="Privacy Policy">Privacy Policy</a> <span style="color:rgba(255,255,255,0.3);margin:0 8px;">|</span> <a href="#" onclick="openCookiePreferences();return false;" style="color:rgba(255,255,255,0.5);font-size:12px;text-decoration:none;" data-en="Cookie Preferences" data-it="Preferenze Cookie">Cookie Preferences</a></p></div>
+  </div>
+</footer>
+
+<div class="chatbot-toggle" id="chatToggle" title="Chat with us"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+<div class="chatbot" id="chatbot">
+  <div class="chat-header"><div class="chat-header-info"><div class="chat-avatar">C</div><div><div class="chat-name">CMT Assistant</div><div class="chat-status">Online</div></div></div><button class="chat-close" id="chatClose">&times;</button></div>
+  <div class="chat-messages" id="chatMessages"><div class="chat-msg bot"><div class="chat-bubble" data-en="Need help? I can answer questions or connect you with our team!" data-it="Hai bisogno di aiuto? Posso rispondere alle tue domande o metterti in contatto con il nostro team!">Need help? I can answer questions or connect you with our team!</div></div></div>
+  <div class="chat-quick" id="chatQuick">
+    <button class="quick-btn" data-en="Talk to a human" data-it="Parlare con una persona" onclick="sendQuick(this)">Talk to a human</button>
+    <button class="quick-btn" data-en="What services do you offer?" data-it="Che servizi offrite?" onclick="sendQuick(this)">What services do you offer?</button>
+  </div>
+  <div class="chat-input-area"><input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." data-en-ph="Type a message..." data-it-ph="Scrivi un messaggio..."><button class="chat-send" id="chatSend"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button></div>
+</div>
+
+<script src="chatbot.js"></script>
+<script src="main.js"></script>
+<script src="cookie-consent.js"></script>
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const form = this;
+  const btn = form.querySelector('button[type="submit"]');
+  const origText = btn.textContent;
+  btn.textContent = window.currentLang === 'it' ? 'Inviando...' : 'Sending...';
+  btn.disabled = true;
+
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(new FormData(form)).toString()
+  })
+  .then(res => {
+    if (res.ok) {
+      btn.textContent = window.currentLang === 'it' ? 'Inviato! ✓' : 'Sent! ✓';
+      btn.style.background = '#00B890';
+      setTimeout(() => { btn.textContent = origText; btn.style.background = ''; btn.disabled = false; form.reset(); }, 3000);
+    } else {
+      btn.textContent = window.currentLang === 'it' ? 'Errore — riprova' : 'Error — try again';
+      btn.style.background = '#EF4444';
+      setTimeout(() => { btn.textContent = origText; btn.style.background = ''; btn.disabled = false; }, 3000);
+    }
+  })
+  .catch(() => {
+    btn.textContent = window.currentLang === 'it' ? 'Errore — riprova' : 'Error — try again';
+    btn.style.background = '#EF4444';
+    setTimeout(() => { btn.textContent = origText; btn.style.background = ''; btn.disabled = false; }, 3000);
+  });
+});
+</script>
+</body>
+</html>

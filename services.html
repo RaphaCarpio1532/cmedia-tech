@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services & Pricing — CMedia&Tech</title>
+<meta name="description" content="CMedia&Tech services: web development, social media, video editing, YouTube management, branding, ads, and AI solutions. View packages and pricing.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="c">C</span>Media<span class="amp">&</span>Tech</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="nav-lang"><button class="lang-btn" onclick="toggleLang()"><span id="langFlag">🇬🇧</span> <span id="langLabel">EN</span></button></li>
+      <li><a href="contact.html" class="nav-cta" data-en="Book a Call" data-it="Prenota">Book a Call</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<div class="page-header">
+  <h1 data-en="Services & Pricing" data-it="Servizi e Prezzi">Services & Pricing</h1>
+  <p data-en="Everything your business needs to grow digitally. One team, one strategy." data-it="Tutto ci&ograve; di cui il tuo business ha bisogno per crescere. Un team, una strategia.">Everything your business needs to grow digitally. One team, one strategy.</p>
+</div>
+
+<!-- PRICE CALCULATOR -->
+<section class="section" id="calculator" style="background:var(--surface);padding:80px 0;">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:40px;">
+      <span class="section-tag" data-en="Interactive Tool" data-it="Strumento Interattivo">Interactive Tool</span>
+      <h2 class="section-title" data-en="Build Your Package" data-it="Costruisci il Tuo Pacchetto">Build Your Package</h2>
+      <p style="color:var(--text-muted);margin-top:12px;font-size:15px;" data-en="Select the services you need and see your estimated monthly investment in real time." data-it="Seleziona i servizi di cui hai bisogno e visualizza il tuo investimento mensile stimato in tempo reale.">Select the services you need and see your estimated monthly investment in real time.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:start;">
+      <!-- SERVICE SELECTORS -->
+      <div id="calcServices" style="display:flex;flex-direction:column;gap:16px;">
+
+        <!-- Video & YouTube -->
+        <div class="calc-card" data-service="youtube">
+          <div class="calc-card-header" onclick="toggleCalcCard(this)">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="calc-check" id="check-youtube"></div>
+              <div>
+                <div class="calc-card-title">🎬 Video & YouTube</div>
+                <div class="calc-card-sub" data-en="Editing, thumbnails, channel management" data-it="Editing, thumbnails, gestione canale">Editing, thumbnails, channel management</div>
+              </div>
+            </div>
+            <div class="calc-card-price" id="price-youtube">—</div>
+          </div>
+          <div class="calc-card-tiers" id="tiers-youtube" style="display:none;">
+            <label class="calc-tier" onclick="selectTier('youtube', 800, this)">
+              <div><strong>Starter</strong> <span style="color:var(--text-muted);font-size:13px;" data-en="— 4 videos, 8 reels, thumbnails" data-it="— 4 video, 8 reels, thumbnails">— 4 videos, 8 reels, thumbnails</span></div>
+              <div class="calc-tier-price">$800<span data-en="/mo" data-it="/mese">/mo</span></div>
+            </label>
+            <label class="calc-tier" onclick="selectTier('youtube', 1200, this)">
+              <div><strong>Growth</strong> <span style="color:var(--text-muted);font-size:13px;" data-en="— 8 videos, 16 reels, strategy" data-it="— 8 video, 16 reels, strategia">— 8 videos, 16 reels, strategy</span></div>
+              <div class="calc-tier-price">$1,200<span data-en="/mo" data-it="/mese">/mo</span></div>
+            </label>
+            <label class="calc-tier" onclick="selectTier('youtube', 2000, this)">
+              <div><strong>Premium</strong> <span style="color:var(--text-muted);font-size:13px;" data-en="— 12 videos, 24 reels, full strategy" data-it="— 12 video, 24 reels, strategia completa">— 12 videos, 24 reels, full strategy</span></div>
+              <div class="calc-tier-price">$2,000<span data-en="/mo" data-it="/mese">/mo</span></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Social Media -->
+        <div class="calc-card" data-service="social">
+          <div class="calc-card-header" onclick="toggleCalcCard(this)">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="calc-check" id="check-social"></div>
+              <div>
+                <div class="calc-card-title">📱 Social Media</div>
+                <div class="calc-card-sub" data-en="Strategy, content, community management" data-it="Strategia, contenuti, gestione community">Strategy, content, community management</div>
+              </div>
+            </div>
+            <div class="calc-card-price" id="price-social">—</div>
+          </div>
+          <div class="calc-card-tiers" id="tiers-social" style="display:none;">
+            <label class="calc-tier" onclick="selectTier('social', 500, this)">
+              <div><strong>Basic</strong> <span style="color:var(--text-muted);font-size:13px;" data-en="— 1 platform, 10 posts" data-it="— 1 piattaforma, 10 post">— 1 platform, 10 posts</span></div>
+              <div class="calc-tier-price">$500<span data-en="/mo" data-it="/mese">/mo</span></div>
+            </label>
+            <label class="calc-tier" onclick="selectTier('social', 1000, this)">
+              <div><strong>Pro</strong> <span style="color:var(--text-muted);font-size:13px;" data-en="— 2 platforms, 20 posts + reels" data-it="— 2 piattaforme, 20 post + reels">— 2 platforms, 20 posts + reels</span></div>
+              <div class="calc-tier-price">$1,000<span data-en="/mo" data-it="/mese">/mo</span></div>
+            </label>
+            <label class="calc-tier" onclick="selectTier('social', 1500, this)">
+              <div><strong>Full</strong> <span style="color:var(--text-muted);font-size:13px;" data-en="— 3+ platforms, 30 posts + ads" data-it="— 3+ piattaforme, 30 post + ads">— 3+ platforms, 30 posts + ads</span></div>
+              <div class="calc-tier-price">$1,500<span data-en="/mo" data-it="/mese">/mo</span></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Web Dev -->
+        <div class="calc-card" data-service="web">
+          <div class="calc-card-header" onclick="toggleCalcCard(this)">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="calc-check" id="check-web"></div>
+              <div>
+                <div class="calc-card-title">🌐 Web Development</div>
+                <div class="calc-card-sub" data-en="Websites, chatbots, integrations" data-it="Siti web, chatbot, integrazioni">Websites, chatbots, integrations</div>
+              </div>
+            </div>
+            <div class="calc-card-price" id="price-web">—</div>
+          </div>
+          <div class="calc-card-tiers" id="tiers-web" style="display:none;">
+            <label class="calc-tier" onclick="selectTier('web', 500, this)">
+              <div><strong>Landing Page</strong> <span style="color:var(--text-muted);font-size:13px;" data-en="— responsive, SEO, bilingual" data-it="— responsive, SEO, bilingue">— responsive, SEO, bilingual</span></div>
+              <div class="calc-tier-price">$500<span data-en=" once" data-it=" una tantum"> once</span></div>
+            </label>
+            <label class="calc-tier" onclick="selectTier('web', 1500, this)">
+              <div><strong data-en="Full Website" data-it="Sito Completo">Full Website</strong> <span style="color:var(--text-muted);font-size:13px;" data-en="— 5-10 pages, AI chatbot" data-it="— 5-10 pagine, chatbot AI">— 5-10 pages, AI chatbot</span></div>
+              <div class="calc-tier-price">$1,500<span data-en=" once" data-it=" una tantum"> once</span></div>
+            </label>
+            <label class="calc-tier" onclick="selectTier('web', 150, this)">
+              <div><strong data-en="Maintenance" data-it="Manutenzione">Maintenance</strong> <span style="color:var(--text-muted);font-size:13px;" data-en="— updates, hosting, support" data-it="— aggiornamenti, hosting, supporto">— updates, hosting, support</span></div>
+              <div class="calc-tier-price">$150<span data-en="/mo" data-it="/mese">/mo</span></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Branding -->
+        <div class="calc-card" data-service="branding">
+          <div class="calc-card-header" onclick="toggleCalcCard(this)">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="calc-check" id="check-branding"></div>
+              <div>
+                <div class="calc-card-title">⭐ Branding & Design</div>
+                <div class="calc-card-sub" data-en="Logo, brand identity, guidelines" data-it="Logo, identità di marca, linee guida">Logo, brand identity, guidelines</div>
+              </div>
+            </div>
+            <div class="calc-card-price" id="price-branding">—</div>
+          </div>
+          <div class="calc-card-tiers" id="tiers-branding" style="display:none;">
+            <label class="calc-tier" onclick="selectTier('branding', 300, this)">
+              <div><strong>Starter</strong> <span style="color:var(--text-muted);font-size:13px;" data-en="— logo, colors, typography" data-it="— logo, colori, tipografia">— logo, colors, typography</span></div>
+              <div class="calc-tier-price">$300<span data-en=" once" data-it=" una tantum"> once</span></div>
+            </label>
+            <label class="calc-tier" onclick="selectTier('branding', 800, this)">
+              <div><strong>Complete</strong> <span style="color:var(--text-muted);font-size:13px;" data-en="— full system + templates" data-it="— sistema completo + template">— full system + templates</span></div>
+              <div class="calc-tier-price">$800<span data-en=" once" data-it=" una tantum"> once</span></div>
+            </label>
+            <label class="calc-tier" onclick="selectTier('branding', 1500, this)">
+              <div><strong>Premium</strong> <span style="color:var(--text-muted);font-size:13px;" data-en="— everything + strategy + templates" data-it="— tutto + strategia + template">— everything + strategy + templates</span></div>
+              <div class="calc-tier-price">$1,500<span data-en=" once" data-it=" una tantum"> once</span></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Ads & Email -->
+        <div class="calc-card" data-service="ads">
+          <div class="calc-card-header" onclick="toggleCalcCard(this)">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="calc-check" id="check-ads"></div>
+              <div>
+                <div class="calc-card-title">📈 Ads & Email</div>
+                <div class="calc-card-sub" data-en="Ads management, email marketing, funnels" data-it="Gestione ads, email marketing, funnel">Ads management, email marketing, funnels</div>
+              </div>
+            </div>
+            <div class="calc-card-price" id="price-ads">—</div>
+          </div>
+          <div class="calc-card-tiers" id="tiers-ads" style="display:none;">
+            <label class="calc-tier" onclick="selectTier('ads', 1000, this)">
+              <div><strong>Ads Management</strong> <span style="color:var(--text-muted);font-size:13px;" data-en="— Google / Meta, A/B tests" data-it="— Google / Meta, A/B test">— Google / Meta, A/B tests</span></div>
+              <div class="calc-tier-price">~$1,000<span data-en="/mo" data-it="/mese">/mo</span></div>
+            </label>
+            <label class="calc-tier" onclick="selectTier('ads', 550, this)">
+              <div><strong>Email Marketing</strong> <span style="color:var(--text-muted);font-size:13px;" data-en="— sequences, newsletters" data-it="— sequenze, newsletter">— sequences, newsletters</span></div>
+              <div class="calc-tier-price">~$550<span data-en="/mo" data-it="/mese">/mo</span></div>
+            </label>
+            <label class="calc-tier" onclick="selectTier('ads', 2250, this)">
+              <div><strong data-en="Complete Funnel" data-it="Funnel Completo">Complete Funnel</strong> <span style="color:var(--text-muted);font-size:13px;" data-en="— landing + ads + email" data-it="— landing + ads + email">— landing + ads + email</span></div>
+              <div class="calc-tier-price">~$2,250<span data-en="/mo" data-it="/mese">/mo</span></div>
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TOTAL PANEL -->
+      <div id="calcTotal" style="background:var(--primary);border-radius:var(--radius);padding:32px;position:sticky;top:88px;">
+        <h3 style="font-family:'Space Grotesk',sans-serif;color:var(--white);font-size:18px;margin-bottom:24px;" data-en="Your Estimate" data-it="Il Tuo Preventivo">Your Estimate</h3>
+        <div id="calcSummary" style="min-height:60px;margin-bottom:24px;">
+          <p style="color:rgba(255,255,255,0.4);font-size:14px;" data-en="Select services to see your estimate" data-it="Seleziona i servizi per vedere il preventivo" id="calcEmpty">Select services to see your estimate</p>
+          <div id="calcItems" style="display:none;"></div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;margin-bottom:24px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="color:rgba(255,255,255,0.6);font-size:14px;" data-en="Estimated total" data-it="Totale stimato">Estimated total</span>
+            <span id="calcTotalNum" style="font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:var(--accent);">$0</span>
+          </div>
+          <p style="color:rgba(255,255,255,0.3);font-size:12px;margin-top:4px;" data-en="* Estimates based on mid-range pricing" data-it="* Stime basate su prezzi medi">* Estimates based on mid-range pricing</p>
+        </div>
+        <a href="https://calendly.com/rapha-carpiojob/new-meeting" target="_blank" class="btn btn-primary" style="width:100%;justify-content:center;" data-en="Book a Free Call" data-it="Prenota una Consulenza">Book a Free Call</a>
+        <a href="https://wa.me/393440114712" target="_blank" class="btn btn-whatsapp" style="width:100%;justify-content:center;margin-top:10px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .calc-card {
+    background: var(--white);
+    border: 2px solid var(--surface-dark);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+  .calc-card.active { border-color: var(--accent); }
+  .calc-card-header {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .calc-card-header:hover { background: var(--surface); }
+  .calc-check {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 2px solid var(--surface-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-size: 14px;
+  }
+  .calc-card.active .calc-check {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--primary);
+  }
+  .calc-card.active .calc-check::after { content: "✓"; font-weight: 700; }
+  .calc-card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .calc-card-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+  .calc-card-price {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--accent-dark);
+    white-space: nowrap;
+  }
+  .calc-card-tiers {
+    padding: 0 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .calc-tier {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--surface-dark);
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.15s;
+  }
+  .calc-tier:hover { border-color: var(--accent); background: var(--accent-glow); }
+  .calc-tier.selected {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+    font-weight: 500;
+  }
+  .calc-tier-price {
+    font-weight: 600;
+    color: var(--accent-dark);
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .calc-tier-price span { font-weight: 400; font-size: 12px; color: var(--text-muted); }
+  .calc-summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 14px;
+  }
+  .calc-summary-item span:first-child { color: rgba(255,255,255,0.7); }
+  .calc-summary-item span:last-child { color: var(--accent); font-weight: 600; }
+  @media (max-width: 768px) {
+    #calculator .container > div { grid-template-columns: 1fr !important; }
+    #calcTotal { position: static; }
+  }
+</style>
+
+<script>
+const calcState = {};
+const serviceNames = {
+  youtube: 'Video & YouTube',
+  social: 'Social Media',
+  web: 'Web Development',
+  branding: 'Branding & Design',
+  ads: 'Ads & Email'
+};
+
+function toggleCalcCard(header) {
+  const card = header.closest('.calc-card');
+  const service = card.dataset.service;
+  const tiers = document.getElementById('tiers-' + service);
+
+  if (card.classList.contains('active')) {
+    card.classList.remove('active');
+    tiers.style.display = 'none';
+    delete calcState[service];
+    document.getElementById('price-' + service).textContent = '—';
+    tiers.querySelectorAll('.calc-tier').forEach(t => t.classList.remove('selected'));
+  } else {
+    card.classList.add('active');
+    tiers.style.display = 'flex';
+  }
+  updateTotal();
+}
+
+function selectTier(service, price, el) {
+  const tiers = document.getElementById('tiers-' + service);
+  tiers.querySelectorAll('.calc-tier').forEach(t => t.classList.remove('selected'));
+  el.classList.add('selected');
+  calcState[service] = price; // always store USD
+  document.getElementById('price-' + service).textContent = formatPrice(price);
+  updateTotal();
+}
+
+function updateTotal() {
+  const items = document.getElementById('calcItems');
+  const empty = document.getElementById('calcEmpty');
+  const total = document.getElementById('calcTotalNum');
+  const keys = Object.keys(calcState);
+  const sym = getCurrency();
+
+  if (keys.length === 0) {
+    items.style.display = 'none';
+    empty.style.display = 'block';
+    total.textContent = sym + '0';
+    return;
+  }
+
+  empty.style.display = 'none';
+  items.style.display = 'block';
+  items.innerHTML = '';
+
+  let sum = 0;
+  keys.forEach(k => {
+    const converted = convertPrice(calcState[k]);
+    sum += converted;
+    const div = document.createElement('div');
+    div.className = 'calc-summary-item';
+    div.innerHTML = '<span>' + serviceNames[k] + '</span><span>' + sym + converted.toLocaleString() + '</span>';
+    items.appendChild(div);
+  });
+
+  total.textContent = sym + sum.toLocaleString();
+}
+</script>
+
+<!-- YOUTUBE & VIDEO -->
+<div class="pricing-section">
+  <div class="container">
+    <div class="pricing-header">
+      <h2 data-en="🎬 Video & YouTube Management" data-it="🎬 Video & Gestione YouTube">🎬 Video & YouTube Management</h2>
+      <p data-en="Professional editing, channel growth, and content strategy." data-it="Editing professionale, crescita del canale e strategia contenuti.">Professional editing, channel growth, and content strategy.</p>
+    </div>
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <h3>Starter</h3>
+        <div class="pricing-price">$800</div>
+        <div class="pricing-period" data-en="per month" data-it="al mese">per month</div>
+        <ul class="pricing-features">
+          <li data-en="4 videos edited" data-it="4 video editati">4 videos edited</li>
+          <li data-en="8 reels / shorts" data-it="8 reels / shorts">8 reels / shorts</li>
+          <li data-en="Custom thumbnails" data-it="Thumbnails personalizzate">Custom thumbnails</li>
+          <li data-en="Channel management" data-it="Gestione canale">Channel management</li>
+          <li data-en="Basic SEO optimization" data-it="Ottimizzazione SEO base">Basic SEO optimization</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;" data-en="Get Started" data-it="Inizia Ora">Get Started</a>
+      </div>
+      <div class="pricing-card featured" data-badge="Most Popular">
+        <h3>Growth</h3>
+        <div class="pricing-price">$1,200</div>
+        <div class="pricing-period" data-en="per month" data-it="al mese">per month</div>
+        <ul class="pricing-features">
+          <li data-en="8 videos edited" data-it="8 video editati">8 videos edited</li>
+          <li data-en="16 reels / shorts" data-it="16 reels / shorts">16 reels / shorts</li>
+          <li data-en="Custom thumbnails" data-it="Thumbnails personalizzate">Custom thumbnails</li>
+          <li data-en="Content strategy" data-it="Strategia contenuti">Content strategy</li>
+          <li data-en="Monthly analytics report" data-it="Report analytics mensile">Monthly analytics report</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;" data-en="Get Started" data-it="Inizia Ora">Get Started</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Premium</h3>
+        <div class="pricing-price">$2,000</div>
+        <div class="pricing-period" data-en="per month" data-it="al mese">per month</div>
+        <ul class="pricing-features">
+          <li data-en="12 videos edited" data-it="12 video editati">12 videos edited</li>
+          <li data-en="24 reels / shorts" data-it="24 reels / shorts">24 reels / shorts</li>
+          <li data-en="Thumbnails + scripts" data-it="Thumbnails + script">Thumbnails + scripts</li>
+          <li data-en="Full strategy + analytics" data-it="Strategia completa + analytics">Full strategy + analytics</li>
+          <li data-en="YouTube Shorts optimization" data-it="Ottimizzazione YouTube Shorts">YouTube Shorts optimization</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;" data-en="Get Started" data-it="Inizia Ora">Get Started</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL MEDIA -->
+<div class="pricing-section">
+  <div class="container">
+    <div class="pricing-header">
+      <h2 data-en="📱 Social Media Management" data-it="📱 Gestione Social Media">📱 Social Media Management</h2>
+      <p data-en="Strategy, content creation, and community management across all platforms." data-it="Strategia, creazione contenuti e gestione community su tutte le piattaforme.">Strategy, content creation, and community management across all platforms.</p>
+    </div>
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <h3>Basic</h3>
+        <div class="pricing-price">$500</div>
+        <div class="pricing-period" data-en="per month" data-it="al mese">per month</div>
+        <ul class="pricing-features">
+          <li data-en="1 platform" data-it="1 piattaforma">1 platform</li>
+          <li data-en="10 posts per month" data-it="10 post al mese">10 posts per month</li>
+          <li data-en="Design + copy (IT/EN)" data-it="Design + copy (IT/EN)">Design + copy (IT/EN)</li>
+          <li data-en="Monthly performance report" data-it="Report mensile">Monthly performance report</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;" data-en="Get Started" data-it="Inizia Ora">Get Started</a>
+      </div>
+      <div class="pricing-card featured" data-badge="Best Value">
+        <h3>Pro</h3>
+        <div class="pricing-price">$1,000</div>
+        <div class="pricing-period" data-en="per month" data-it="al mese">per month</div>
+        <ul class="pricing-features">
+          <li data-en="2 platforms" data-it="2 piattaforme">2 platforms</li>
+          <li data-en="20 posts + stories" data-it="20 post + stories">20 posts + stories</li>
+          <li data-en="Reels creation" data-it="Creazione reels">Reels creation</li>
+          <li data-en="Community management" data-it="Gestione community">Community management</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;" data-en="Get Started" data-it="Inizia Ora">Get Started</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Full</h3>
+        <div class="pricing-price">$1,500</div>
+        <div class="pricing-period" data-en="per month" data-it="al mese">per month</div>
+        <ul class="pricing-features">
+          <li data-en="3+ platforms" data-it="3+ piattaforme">3+ platforms</li>
+          <li data-en="30 posts + stories + reels" data-it="30 post + stories + reels">30 posts + stories + reels</li>
+          <li data-en="Community management" data-it="Gestione community">Community management</li>
+          <li data-en="Ads support included" data-it="Supporto ads incluso">Ads support included</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;" data-en="Get Started" data-it="Inizia Ora">Get Started</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WEB & TECH -->
+<div class="pricing-section">
+  <div class="container">
+    <div class="pricing-header">
+      <h2 data-en="🌐 Web Development & Tech" data-it="🌐 Sviluppo Web & Tech">🌐 Web Development & Tech</h2>
+      <p data-en="Custom websites with AI chatbots, messaging integrations, and automation." data-it="Siti web personalizzati con chatbot AI, integrazioni messaggistica e automazione.">Custom websites with AI chatbots, messaging integrations, and automation.</p>
+    </div>
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <h3>Landing Page</h3>
+        <div class="pricing-price">$500</div>
+        <div class="pricing-period" data-en="one-time project" data-it="progetto unico">one-time project</div>
+        <ul class="pricing-features">
+          <li data-en="Responsive design" data-it="Design responsive">Responsive design</li>
+          <li data-en="Bilingual copy (IT/EN)" data-it="Copy bilingue (IT/EN)">Bilingual copy (IT/EN)</li>
+          <li data-en="SEO optimized" data-it="Ottimizzato SEO">SEO optimized</li>
+          <li data-en="Contact form" data-it="Modulo di contatto">Contact form</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;" data-en="Get a Quote" data-it="Richiedi Preventivo">Get a Quote</a>
+      </div>
+      <div class="pricing-card featured" data-badge="Popular">
+        <h3 data-en="Full Website" data-it="Sito Completo">Full Website</h3>
+        <div class="pricing-price">$1,500</div>
+        <div class="pricing-period" data-en="one-time project" data-it="progetto unico">one-time project</div>
+        <ul class="pricing-features">
+          <li data-en="5-10 pages" data-it="5-10 pagine">5-10 pages</li>
+          <li data-en="Blog integration" data-it="Integrazione blog">Blog integration</li>
+          <li data-en="AI Chatbot included" data-it="Chatbot AI incluso">AI Chatbot included</li>
+          <li data-en="WhatsApp / Telegram" data-it="WhatsApp / Telegram">WhatsApp / Telegram</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;" data-en="Get a Quote" data-it="Richiedi Preventivo">Get a Quote</a>
+      </div>
+      <div class="pricing-card">
+        <h3 data-en="Maintenance" data-it="Manutenzione">Maintenance</h3>
+        <div class="pricing-price">$150</div>
+        <div class="pricing-period" data-en="per month" data-it="al mese">per month</div>
+        <ul class="pricing-features">
+          <li data-en="Security updates" data-it="Aggiornamenti sicurezza">Security updates</li>
+          <li data-en="Hosting included" data-it="Hosting incluso">Hosting included</li>
+          <li data-en="Content changes" data-it="Modifiche contenuto">Content changes</li>
+          <li data-en="Priority support" data-it="Supporto prioritario">Priority support</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;" data-en="Get Started" data-it="Inizia Ora">Get Started</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BRANDING -->
+<div class="pricing-section">
+  <div class="container">
+    <div class="pricing-header">
+      <h2 data-en="⭐ Branding & Design" data-it="⭐ Branding & Design">⭐ Branding & Design</h2>
+      <p data-en="Build a brand identity that stands out and connects with your audience." data-it="Costruisci un'identit&agrave; di marca che si distingue e connette con il tuo pubblico.">Build a brand identity that stands out and connects with your audience.</p>
+    </div>
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <h3>Starter</h3>
+        <div class="pricing-price">$300</div>
+        <div class="pricing-period" data-en="one-time" data-it="una tantum">one-time</div>
+        <ul class="pricing-features">
+          <li>Logo design</li>
+          <li data-en="Color palette" data-it="Palette colori">Color palette</li>
+          <li data-en="Typography selection" data-it="Selezione tipografia">Typography selection</li>
+          <li data-en="Basic brand guide" data-it="Guida brand base">Basic brand guide</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;" data-en="Get a Quote" data-it="Richiedi Preventivo">Get a Quote</a>
+      </div>
+      <div class="pricing-card featured" data-badge="Complete">
+        <h3>Complete</h3>
+        <div class="pricing-price">$800</div>
+        <div class="pricing-period" data-en="one-time" data-it="una tantum">one-time</div>
+        <ul class="pricing-features">
+          <li data-en="Full logo + variations" data-it="Logo completo + variazioni">Full logo + variations</li>
+          <li data-en="Brand guidelines" data-it="Linee guida brand">Brand guidelines</li>
+          <li data-en="Social media templates" data-it="Template social media">Social media templates</li>
+          <li data-en="Brand voice guide (IT/EN)" data-it="Guida voce brand (IT/EN)">Brand voice guide (IT/EN)</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;" data-en="Get a Quote" data-it="Richiedi Preventivo">Get a Quote</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Premium</h3>
+        <div class="pricing-price">$1,500</div>
+        <div class="pricing-period" data-en="one-time" data-it="una tantum">one-time</div>
+        <ul class="pricing-features">
+          <li data-en="Everything in Complete" data-it="Tutto del Complete">Everything in Complete</li>
+          <li data-en="Brand strategy document" data-it="Documento strategia brand">Brand strategy document</li>
+          <li data-en="Presentation templates" data-it="Template presentazioni">Presentation templates</li>
+          <li data-en="Print-ready files" data-it="File pronti per stampa">Print-ready files</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;" data-en="Get a Quote" data-it="Richiedi Preventivo">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADS & EMAIL -->
+<div class="pricing-section">
+  <div class="container">
+    <div class="pricing-header">
+      <h2 data-en="📈 Ads & Email Marketing" data-it="📈 Ads & Email Marketing">📈 Ads & Email Marketing</h2>
+      <p data-en="Turn clicks into clients with targeted ads, email sequences, and complete funnels." data-it="Trasforma i click in clienti con ads mirati, sequenze email e funnel completi.">Turn clicks into clients with targeted ads, email sequences, and complete funnels.</p>
+    </div>
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <h3>Ads Management</h3>
+        <div class="pricing-price">$1,000</div>
+        <div class="pricing-period" data-en="per month (excl. ad spend)" data-it="al mese (escluso budget ads)">per month (excl. ad spend)</div>
+        <ul class="pricing-features">
+          <li data-en="Google / Meta Ads setup" data-it="Setup Google / Meta Ads">Google / Meta Ads setup</li>
+          <li data-en="Campaign optimization" data-it="Ottimizzazione campagne">Campaign optimization</li>
+          <li data-en="A/B testing" data-it="A/B testing">A/B testing</li>
+          <li data-en="Monthly reporting" data-it="Report mensile">Monthly reporting</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;" data-en="Get Started" data-it="Inizia Ora">Get Started</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Email Marketing</h3>
+        <div class="pricing-price">$550</div>
+        <div class="pricing-period" data-en="per month" data-it="al mese">per month</div>
+        <ul class="pricing-features">
+          <li data-en="Automated sequences" data-it="Sequenze automatizzate">Automated sequences</li>
+          <li data-en="Newsletter design" data-it="Design newsletter">Newsletter design</li>
+          <li data-en="Audience segmentation" data-it="Segmentazione pubblico">Audience segmentation</li>
+          <li data-en="A/B testing" data-it="A/B testing">A/B testing</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;" data-en="Get Started" data-it="Inizia Ora">Get Started</a>
+      </div>
+      <div class="pricing-card featured" data-badge="Full Funnel">
+        <h3 data-en="Complete Funnel" data-it="Funnel Completo">Complete Funnel</h3>
+        <div class="pricing-price">$2,000</div>
+        <div class="pricing-period" data-en="per month" data-it="al mese">per month</div>
+        <ul class="pricing-features">
+          <li data-en="Landing page + Ads" data-it="Landing page + Ads">Landing page + Ads</li>
+          <li data-en="Email sequences" data-it="Sequenze email">Email sequences</li>
+          <li data-en="Retargeting campaigns" data-it="Campagne retargeting">Retargeting campaigns</li>
+          <li data-en="Full analytics dashboard" data-it="Dashboard analytics completa">Full analytics dashboard</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;" data-en="Get Started" data-it="Inizia Ora">Get Started</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="container">
+    <h2 data-en="Not sure which package is right for you?" data-it="Non sai quale pacchetto fa per te?">Not sure which package is right for you?</h2>
+    <p data-en="Book a free 30-minute strategy call. We'll recommend the best approach for your business." data-it="Prenota una consulenza gratuita di 30 minuti. Ti consiglieremo l'approccio migliore per il tuo business.">Book a free 30-minute strategy call. We'll recommend the best approach for your business.</p>
+    <a href="https://calendly.com/rapha-carpiojob/new-meeting" target="_blank" class="btn btn-primary btn-lg" data-en="Book a Free Call" data-it="Prenota una Consulenza">Book a Free Call</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="c">C</span>Media<span class="amp">&</span>Tech</div>
+        <p data-en="Digital communication that works." data-it="Comunicazione digitale che funziona.">Digital communication that works.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Services" data-it="Servizi">Services</h4>
+        <a href="services.html">Web Development</a>
+        <a href="services.html">Social Media</a>
+        <a href="services.html">Video & YouTube</a>
+        <a href="services.html">Branding</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Company" data-it="Azienda">Company</h4>
+        <a href="about.html" data-en="About Us" data-it="Chi Siamo">About Us</a>
+        <a href="contact.html" data-en="Contact" data-it="Contatti">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Connect" data-it="Connettiti">Connect</h4>
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 CMedia&Tech. All rights reserved.</p>
+      <p style="margin-top:8px;"><a href="privacy.html" style="color:rgba(255,255,255,0.5);font-size:12px;text-decoration:none;" data-en="Privacy Policy" data-it="Privacy Policy">Privacy Policy</a> <span style="color:rgba(255,255,255,0.3);margin:0 8px;">|</span> <a href="#" onclick="openCookiePreferences();return false;" style="color:rgba(255,255,255,0.5);font-size:12px;text-decoration:none;" data-en="Cookie Preferences" data-it="Preferenze Cookie">Cookie Preferences</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- CHATBOT -->
+<div class="chatbot-toggle" id="chatToggle" title="Chat with us">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+</div>
+<div class="chatbot" id="chatbot">
+  <div class="chat-header">
+    <div class="chat-header-info">
+      <div class="chat-avatar">C</div>
+      <div>
+        <div class="chat-name">CMT Assistant</div>
+        <div class="chat-status" data-en="Online — Ask me anything" data-it="Online — Chiedimi qualsiasi cosa">Online — Ask me anything</div>
+      </div>
+    </div>
+    <button class="chat-close" id="chatClose">&times;</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg bot"><div class="chat-bubble" data-en="Hi! 👋 Need help choosing a package? Ask me about any service or pricing!" data-it="Ciao! 👋 Hai bisogno di aiuto per scegliere un pacchetto? Chiedimi di qualsiasi servizio o prezzo!">Hi! 👋 Need help choosing a package? Ask me about any service or pricing!</div></div>
+  </div>
+  <div class="chat-quick" id="chatQuick">
+    <button class="quick-btn" data-en="YouTube packages" data-it="Pacchetti YouTube" onclick="sendQuick(this)">YouTube packages</button>
+    <button class="quick-btn" data-en="Web development" data-it="Sviluppo web" onclick="sendQuick(this)">Web development</button>
+    <button class="quick-btn" data-en="Book a call" data-it="Prenota una chiamata" onclick="sendQuick(this)">Book a call</button>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." data-en-ph="Type a message..." data-it-ph="Scrivi un messaggio...">
+    <button class="chat-send" id="chatSend"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  </div>
+</div>
+
+<script src="chatbot.js"></script>
+<script src="main.js"></script>
+<script src="cookie-consent.js"></script>
+</body>
+</html>
