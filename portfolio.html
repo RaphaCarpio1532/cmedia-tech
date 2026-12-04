@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfolio — CMedia&Tech</title>
-<meta name="description" content="CMedia&Tech portfolio: YouTube management, branding, presentations, and content design for clients worldwide.">
+<meta name="description" content="CMedia&Tech portfolio: web apps, AI-powered content, branding, presentations, and business strategy for clients worldwide.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
@@ -120,6 +120,8 @@
   .tag-strategy { background: rgba(30,58,95,0.08); color: var(--secondary); }
   .tag-content { background: rgba(249,115,22,0.08); color: var(--warm); }
   .tag-presentation { background: rgba(99,102,241,0.08); color: #6366F1; }
+  .tag-webapp { background: rgba(0,212,170,0.10); color: var(--accent-dark); }
+  .tag-ai { background: rgba(99,102,241,0.08); color: #6366F1; }
 
   /* Project Detail Modal */
   .project-modal {
@@ -306,14 +308,15 @@
 
 <div class="page-header">
   <h1 data-en="Our Work" data-it="I Nostri Lavori">Our Work</h1>
-  <p data-en="A selection of projects across YouTube management, branding, strategy, and content design." data-it="Una selezione di progetti: gestione YouTube, branding, strategia e design contenuti.">A selection of projects across YouTube management, branding, strategy, and content design.</p>
+  <p data-en="Web apps built from scratch, AI-powered content, branding, and business strategy." data-it="Web app costruite da zero, contenuti con AI, branding e strategia di business.">Web apps built from scratch, AI-powered content, branding, and business strategy.</p>
 </div>
 
 <section class="section">
   <div class="container">
     <div class="portfolio-filters">
       <button class="filter-btn active" onclick="filterPortfolio('all', this)" data-en="All" data-it="Tutti">All</button>
-      <button class="filter-btn" onclick="filterPortfolio('youtube', this)">YouTube</button>
+      <button class="filter-btn" onclick="filterPortfolio('webapp', this)" data-en="Web Apps" data-it="Web App">Web Apps</button>
+      <button class="filter-btn" onclick="filterPortfolio('ai', this)" data-en="AI & Video" data-it="AI & Video">AI & Video</button>
       <button class="filter-btn" onclick="filterPortfolio('branding', this)">Branding</button>
       <button class="filter-btn" onclick="filterPortfolio('strategy', this)" data-en="Strategy" data-it="Strategia">Strategy</button>
       <button class="filter-btn" onclick="filterPortfolio('content', this)" data-en="Content Design" data-it="Design Contenuti">Content Design</button>
@@ -321,56 +324,98 @@
 
     <div class="portfolio-grid" id="portfolioGrid">
 
-      <!-- YOUTUBE PROJECTS -->
-      <div class="portfolio-item" data-cat="youtube" data-view-url="https://www.canva.com/d/Q--Zt0QZmTEa6eP" data-pages="22" onclick="openProjectModal(this)">
+      <!-- WEB APPS -->
+      <div class="portfolio-item" data-cat="webapp">
         <div class="portfolio-thumb">
-          <img src="https://design.canva.ai/I6SXDzDx9moBPbD" alt="GMONEYNFT YouTube Channel" loading="lazy">
-          <div class="portfolio-overlay"><span data-en="View Project · 22 slides" data-it="Vedi Progetto · 22 slide">View Project · 22 slides</span></div>
+          <img src="portfolio/chloefit.svg" alt="ChloeFit coaching platform" loading="lazy">
         </div>
         <div class="portfolio-info">
-          <h3>GMONEYNFT YouTube Channel</h3>
-          <p data-en="Complete YouTube channel management: branding, thumbnails, content strategy, and channel optimization for a crypto/NFT content creator." data-it="Gestione completa canale YouTube: branding, thumbnails, strategia contenuti e ottimizzazione per un creator crypto/NFT.">Complete YouTube channel management: branding, thumbnails, content strategy, and channel optimization for a crypto/NFT content creator.</p>
+          <h3>ChloeFit</h3>
+          <p data-en="Full coaching platform built from scratch: a fitness coach assigns training plans, tracks attendance, logs, and measurements for every client. Firebase Auth + Firestore, installable PWA." data-it="Piattaforma di coaching costruita da zero: la coach assegna piani di allenamento e monitora presenze, log e misure di ogni cliente. Firebase Auth + Firestore, PWA installabile.">Full coaching platform built from scratch: a fitness coach assigns training plans, tracks attendance, logs, and measurements for every client. Firebase Auth + Firestore, installable PWA.</p>
           <div class="portfolio-tags">
-            <span class="portfolio-tag tag-youtube">YouTube</span>
-            <span class="portfolio-tag tag-branding">Branding</span>
+            <span class="portfolio-tag tag-webapp">Web App</span>
+            <span class="portfolio-tag tag-strategy">Product</span>
           </div>
         </div>
       </div>
 
-      <div class="portfolio-item" data-cat="youtube" data-view-url="https://www.canva.com/d/_Gdvwa7WVWWHhi-" data-pages="5" onclick="openProjectModal(this)">
+      <div class="portfolio-item" data-cat="webapp">
         <div class="portfolio-thumb">
-          <img src="https://design.canva.ai/jUB-E2J-EBp-Evw" alt="Jazz Rose YouTube Channel" loading="lazy">
-          <div class="portfolio-overlay"><span data-en="View Project · 5 slides" data-it="Vedi Progetto · 5 slide">View Project · 5 slides</span></div>
+          <img src="portfolio/nutricalc.svg" alt="NutriCalc Pro nutrition calculator" loading="lazy">
         </div>
         <div class="portfolio-info">
-          <h3>Jazz Rose YouTube Channel</h3>
-          <p data-en="YouTube channel setup and visual identity for Jazz Rose — thumbnails, banner, and brand-aligned content design." data-it="Setup canale YouTube e identit&agrave; visiva per Jazz Rose — thumbnails, banner e design contenuti allineati al brand.">YouTube channel setup and visual identity for Jazz Rose — thumbnails, banner, and brand-aligned content design.</p>
+          <h3>NutriCalc Pro</h3>
+          <p data-en="Custom nutrition calculator for a professional nutritionist — 500+ foods database, meal planning, and client-ready outputs. Delivered as web app + Excel toolkit." data-it="Calcolatrice nutrizionale su misura per una nutrizionista professionista — database di 500+ alimenti, pianificazione pasti e output pronti per i clienti. Consegnata come web app + toolkit Excel.">Custom nutrition calculator for a professional nutritionist — 500+ foods database, meal planning, and client-ready outputs. Delivered as web app + Excel toolkit.</p>
           <div class="portfolio-tags">
-            <span class="portfolio-tag tag-youtube">YouTube</span>
+            <span class="portfolio-tag tag-webapp">Web App</span>
+            <span class="portfolio-tag tag-content">Health</span>
           </div>
         </div>
       </div>
 
-      <div class="portfolio-item" data-cat="youtube" data-view-url="https://www.canva.com/d/QlGNgFazegSJEWI" data-pages="23" onclick="openProjectModal(this)">
+      <!-- AI & VIDEO -->
+      <div class="portfolio-item" data-cat="ai">
         <div class="portfolio-thumb">
-          <img src="https://design.canva.ai/rJpO4USU35ftpcJ" alt="Rachel Pedersen" loading="lazy">
-          <div class="portfolio-overlay"><span data-en="View Project · 23 slides" data-it="Vedi Progetto · 23 slide">View Project · 23 slides</span></div>
+          <img src="portfolio/cdg-podcast.svg" alt="Castel del Giudice AI podcast and video" loading="lazy">
         </div>
         <div class="portfolio-info">
-          <h3>Rachel Pedersen</h3>
-          <p data-en="Social media and YouTube content management for Rachel Pedersen — video editing, thumbnails, and channel growth strategy." data-it="Gestione contenuti social e YouTube per Rachel Pedersen — editing video, thumbnails e strategia di crescita canale.">Social media and YouTube content management for Rachel Pedersen — video editing, thumbnails, and channel growth strategy.</p>
+          <h3 data-en="CDG Podcast & Video (AI)" data-it="CDG Podcast & Video (AI)">CDG Podcast & Video (AI)</h3>
+          <p data-en="An 1812 manuscript from a mountain village turned into a podcast and a full video — AI voices, AI graphics, and CapCut editing. Local history, modern storytelling." data-it="Un manoscritto del 1812 di un borgo di montagna trasformato in podcast e video completo — voci AI, grafiche AI e montaggio CapCut. Storia locale, storytelling moderno.">An 1812 manuscript from a mountain village turned into a podcast and a full video — AI voices, AI graphics, and CapCut editing. Local history, modern storytelling.</p>
           <div class="portfolio-tags">
-            <span class="portfolio-tag tag-youtube">YouTube</span>
+            <span class="portfolio-tag tag-ai">AI</span>
+            <span class="portfolio-tag tag-content">Video</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STRATEGY + WEB -->
+      <div class="portfolio-item" data-cat="strategy">
+        <div class="portfolio-thumb">
+          <img src="portfolio/robotshow.svg" alt="Robot Show Italia website and business plan" loading="lazy">
+        </div>
+        <div class="portfolio-info">
+          <h3>Robot Show Italia</h3>
+          <p data-en="End-to-end consulting for an entertainment company: website, WhatsApp sales funnel (ManyChat), and a full business & financing plan to scale from cash-based shows to a bankable company." data-it="Consulenza completa per una compagnia di spettacoli: sito web, funnel di vendita WhatsApp (ManyChat) e piano di business e finanziamento per passare dagli show in contanti a un'azienda bancabile.">End-to-end consulting for an entertainment company: website, WhatsApp sales funnel (ManyChat), and a full business & financing plan to scale from cash-based shows to a bankable company.</p>
+          <div class="portfolio-tags">
             <span class="portfolio-tag tag-strategy">Strategy</span>
+            <span class="portfolio-tag tag-webapp">Web</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB PROJECTS -->
+      <div class="portfolio-item" data-cat="webapp">
+        <div class="portfolio-thumb">
+          <img src="portfolio/mu-codex.svg" alt="MU Codex account manager" loading="lazy">
+        </div>
+        <div class="portfolio-info">
+          <h3>MU Codex</h3>
+          <p data-en="Lab project: account, character, and party manager for MU Online — inline editing, filters, statuses, JSON export/import. Modular vanilla JS, zero dependencies." data-it="Progetto lab: gestore di account, personaggi e party per MU Online — editing inline, filtri, stati, export/import JSON. Vanilla JS modulare, zero dipendenze.">Lab project: account, character, and party manager for MU Online — inline editing, filters, statuses, JSON export/import. Modular vanilla JS, zero dependencies.</p>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag tag-webapp">Web App</span>
+            <span class="portfolio-tag tag-presentation">Lab</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-cat="webapp">
+        <div class="portfolio-thumb">
+          <img src="portfolio/dark-dashboard.svg" alt="Understanding Dark interactive dashboard" loading="lazy">
+        </div>
+        <div class="portfolio-info">
+          <h3 data-en="Understanding Dark" data-it="Capire Dark">Understanding Dark</h3>
+          <p data-en="Lab project: interactive dashboard to untangle the timelines and family trees of the series Dark — data visualization as storytelling." data-it="Progetto lab: dashboard interattiva per districare le linee temporali e gli alberi genealogici della serie Dark — data visualization come storytelling.">Lab project: interactive dashboard to untangle the timelines and family trees of the series Dark — data visualization as storytelling.</p>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag tag-webapp">Web App</span>
+            <span class="portfolio-tag tag-presentation">Lab</span>
           </div>
         </div>
       </div>
 
       <!-- BRANDING PROJECTS -->
-      <div class="portfolio-item" data-cat="branding" data-view-url="https://www.canva.com/d/9rRCXjXSGSsuhqr" data-pages="10" onclick="openProjectModal(this)">
+      <div class="portfolio-item" data-cat="branding">
         <div class="portfolio-thumb">
-          <img src="https://design.canva.ai/N9omYlOOFYSS5aO" alt="Edwin Corales Branding" loading="lazy">
-          <div class="portfolio-overlay"><span data-en="View Project · 10 slides" data-it="Vedi Progetto · 10 slide">View Project · 10 slides</span></div>
+          <img src="portfolio/edwin-corales.svg" alt="Edwin Corales Branding" loading="lazy">
         </div>
         <div class="portfolio-info">
           <h3>Edwin Corales — Branding</h3>
@@ -382,10 +427,9 @@
         </div>
       </div>
 
-      <div class="portfolio-item" data-cat="branding" data-view-url="https://www.canva.com/d/uhWhnr1iq8HJBgt" data-pages="35" onclick="openProjectModal(this)">
+      <div class="portfolio-item" data-cat="branding">
         <div class="portfolio-thumb">
-          <img src="https://design.canva.ai/1ZEBP5bzt6PQ9SQ" alt="Federica Mutti" loading="lazy">
-          <div class="portfolio-overlay"><span data-en="View Project · 35 slides" data-it="Vedi Progetto · 35 slide">View Project · 35 slides</span></div>
+          <img src="portfolio/federica-mutti.svg" alt="Federica Mutti" loading="lazy">
         </div>
         <div class="portfolio-info">
           <h3>Federica Mutti</h3>
@@ -398,10 +442,9 @@
       </div>
 
       <!-- STRATEGY -->
-      <div class="portfolio-item" data-cat="strategy" data-view-url="https://www.canva.com/d/0-O_Wz-vfk0wXJ-" data-pages="9" onclick="openProjectModal(this)">
+      <div class="portfolio-item" data-cat="strategy">
         <div class="portfolio-thumb">
-          <img src="https://design.canva.ai/9pOhrTMzOT5tP4H" alt="Engagement Strategy" loading="lazy">
-          <div class="portfolio-overlay"><span data-en="View Project · 9 slides" data-it="Vedi Progetto · 9 slide">View Project · 9 slides</span></div>
+          <img src="portfolio/engagement-strategy.svg" alt="Engagement Strategy" loading="lazy">
         </div>
         <div class="portfolio-info">
           <h3 data-en="Engagement Strategy" data-it="Strategia di Engagement">Engagement Strategy</h3>
@@ -413,10 +456,9 @@
         </div>
       </div>
 
-      <div class="portfolio-item" data-cat="strategy" data-view-url="https://www.canva.com/d/Xbl6IbGwxMTMicj" data-pages="35" onclick="openProjectModal(this)">
+      <div class="portfolio-item" data-cat="strategy">
         <div class="portfolio-thumb">
-          <img src="https://design.canva.ai/-Rx12rnPjMFOHwy" alt="Cybersecurity Presentation" loading="lazy">
-          <div class="portfolio-overlay"><span data-en="View Project · 35 slides" data-it="Vedi Progetto · 35 slide">View Project · 35 slides</span></div>
+          <img src="portfolio/cybersecurity.svg" alt="Cybersecurity Presentation" loading="lazy">
         </div>
         <div class="portfolio-info">
           <h3 data-en="Cybersecurity Presentation" data-it="Presentazione Cybersicurezza">Cybersecurity Presentation</h3>
@@ -429,10 +471,9 @@
       </div>
 
       <!-- CONTENT DESIGN -->
-      <div class="portfolio-item" data-cat="content" data-view-url="https://www.canva.com/d/movactU6a68btkH" data-pages="11" onclick="openProjectModal(this)">
+      <div class="portfolio-item" data-cat="content">
         <div class="portfolio-thumb">
-          <img src="https://design.canva.ai/SFQA23I6ESNTKVN" alt="The Payment Stack" loading="lazy">
-          <div class="portfolio-overlay"><span data-en="View Project · 11 slides" data-it="Vedi Progetto · 11 slide">View Project · 11 slides</span></div>
+          <img src="portfolio/payment-stack.png" alt="The Payment Stack" loading="lazy">
         </div>
         <div class="portfolio-info">
           <h3>The Payment Stack</h3>
@@ -443,10 +484,9 @@
         </div>
       </div>
 
-      <div class="portfolio-item" data-cat="content" data-view-url="https://www.canva.com/d/KK7OiytDxrXjYoc" data-pages="15" onclick="openProjectModal(this)">
+      <div class="portfolio-item" data-cat="content">
         <div class="portfolio-thumb">
-          <img src="https://design.canva.ai/PTV9U_9c-SLDraS" alt="Castel del Giudice" loading="lazy">
-          <div class="portfolio-overlay"><span data-en="View Project · 15 slides" data-it="Vedi Progetto · 15 slide">View Project · 15 slides</span></div>
+          <img src="portfolio/cdg-1812.svg" alt="Castel del Giudice" loading="lazy">
         </div>
         <div class="portfolio-info">
           <h3>Castel del Giudice 1812</h3>
@@ -484,7 +524,7 @@
       </div>
       <div class="footer-col"><h4 data-en="Services" data-it="Servizi">Services</h4><a href="services.html">Web Development</a><a href="services.html">Social Media</a><a href="services.html">Video & YouTube</a></div>
       <div class="footer-col"><h4 data-en="Company" data-it="Azienda">Company</h4><a href="about.html" data-en="About Us" data-it="Chi Siamo">About Us</a><a href="portfolio.html">Portfolio</a><a href="contact.html" data-en="Contact" data-it="Contatti">Contact</a></div>
-      <div class="footer-col"><h4 data-en="Connect" data-it="Connettiti">Connect</h4><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
+      <div class="footer-col"><h4 data-en="Connect" data-it="Connettiti">Connect</h4><a href="https://instagram.com/cmedia_tech" target="_blank" rel="noopener">Instagram</a><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
     </div>
     <div class="footer-bottom"><p>&copy; 2026 CMedia&Tech. All rights reserved.</p><p style="margin-top:8px;"><a href="privacy.html" style="color:rgba(255,255,255,0.5);font-size:12px;text-decoration:none;" data-en="Privacy Policy" data-it="Privacy Policy">Privacy Policy</a> <span style="color:rgba(255,255,255,0.3);margin:0 8px;">|</span> <a href="#" onclick="openCookiePreferences();return false;" style="color:rgba(255,255,255,0.5);font-size:12px;text-decoration:none;" data-en="Cookie Preferences" data-it="Preferenze Cookie">Cookie Preferences</a></p></div>
   </div>
